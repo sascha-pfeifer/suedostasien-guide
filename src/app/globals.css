@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF6EF;
+  color: #1C1917;
+}
+
+body {
+  background-color: #FAF6EF;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #D97706;
+  color: #1C1917;
+}
+
+:focus-visible {
+  outline: 2px solid #D97706;
+  outline-offset: 3px;
+}
+
+/* Scroll-Einblendungen (siehe components/ScrollReveal.tsx) */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-reveal='visible'] {
+  opacity: 1;
+  transform: none;
+  transition-property: opacity, transform;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Per Tastatur angesprungene Inhalte sofort zeigen */
+[data-reveal='hidden']:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.animate-hero {
+  animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

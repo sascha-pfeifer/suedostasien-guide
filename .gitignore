@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*.local
+.env
+*.tsbuildinfo
+next-env.d.ts
+.sanity
+dist
+# erzeugtes Import-Paket (Bilder, NDJSON) – wird mit npm run migrate:export neu gebaut
+seed/import/

@@ -1,0 +1,46 @@
+{
+  "name": "suedostasien-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "sanity:typegen": "sanity schema extract --path=./src/sanity/extract.json && sanity typegen generate",
+    "seed:build": "node scripts/build-seed.mjs ../inventar",
+    "seed:import": "sanity dataset import ./seed/relaunch-seed.ndjson production --missing",
+    "migrate:export": "node scripts/migrate/export-wp.mjs",
+    "migrate:verify": "node scripts/migrate/verify.mjs",
+    "migrate:test": "node scripts/migrate/test/offline-test.mjs",
+    "migrate:import": "sanity dataset import ./seed/import/relaunch-import.ndjson production --missing"
+  },
+  "dependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@sanity/icons": "^5.4.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^6.27.0",
+    "framer-motion": "^15.0.1",
+    "next": "^16.5.0",
+    "next-sanity": "^13.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "linkedom": "^0.18.15",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  }
+}
