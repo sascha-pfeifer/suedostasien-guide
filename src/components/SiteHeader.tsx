@@ -37,8 +37,18 @@ export function SiteHeader({ settings }: { settings: Settings | null }) {
             href="/"
             className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#133A2A] transition hover:text-[#1B4D38] md:text-xl"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#133A2A] text-base text-[#FAF6EF] shadow-sm transition-transform duration-300 group-hover:scale-105">
-              🌴
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#133A2A] shadow-sm transition-transform duration-300 group-hover:scale-105">
+              {/* Eigenes SVG statt Emoji, damit die Palme die Markenfarben trägt */}
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7" fill="none" strokeLinecap="round">
+                <path d="M12.5 9.5c1 3.5.8 7.5-.8 12" stroke="#D97706" strokeWidth="2.4" />
+                <path
+                  d="M12.5 8.5C10 5 5.5 5 2.5 8.5c3.5-1 7-.8 10 0Zm0 0C15 5 19.5 5 21.5 9c-3-1.500-6-1.300-9-.5Zm0 0C11.500 4.500 8.500 2 5 2.500c3 1.300 5.500 3.300 7.500 6Zm0 0c.5-4 3.500-6.500 7-6-3 1.300-5 3.300-7 6Zm0 0c-4 0-6.500 2.500-7 6 2-3 4-5 7-6Zm0 0c3.500 0 6 2.500 6.500 6-2-3-4-5-6.500-6Z"
+                  fill="#FAF6EF"
+                  stroke="#FAF6EF"
+                  strokeWidth="1"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </span>
             <span>{settings?.siteTitle || 'Südostasien für Einsteiger'}</span>
           </Link>
