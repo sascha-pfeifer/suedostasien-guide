@@ -40,15 +40,20 @@ export function SiteHeader({ settings }: { settings: Settings | null }) {
     href: NAV_FIXES[item.href] || item.href,
   }))
 
+  // „Über mich“ steht immer am Ende – außer Sanity liefert den Punkt bereits
+  if (!nav.some((n) => n.href.startsWith('/ueber-mich'))) {
+    nav.push({ label: 'Über mich', href: '/ueber-mich/' })
+  }
+
   return (
     <>
       <ScrollProgressBar />
       <header className="sticky top-0 z-40 border-b border-[#E6DAC6]/90 bg-[#FAF6EF]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8 md:py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8 md:py-4 md:max-lg:gap-3 md:max-lg:px-5">
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#133A2A] transition hover:text-[#1B4D38] md:text-xl"
+            className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#133A2A] transition hover:text-[#1B4D38] md:text-xl md:max-lg:text-base md:max-lg:leading-tight"
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#133A2A] shadow-sm transition-transform duration-300 group-hover:scale-105">
               {/* Eigenes SVG statt Emoji, damit die Palme die Markenfarben trägt */}
@@ -68,12 +73,12 @@ export function SiteHeader({ settings }: { settings: Settings | null }) {
 
           {/* Desktop: horizontale Navigation */}
           <nav aria-label="Hauptnavigation" className="hidden md:block">
-            <ul className="flex flex-wrap items-center gap-2 text-sm font-medium text-stone-700">
+            <ul className="flex items-center gap-2 text-sm font-medium whitespace-nowrap text-stone-700 md:max-lg:gap-0">
               {nav.map((n) => (
                 <li key={n.href}>
                   <Link
                     href={n.href}
-                    className="block rounded-full px-3.5 py-2 transition-all duration-200 hover:bg-[#133A2A] hover:text-[#FAF6EF]"
+                    className="block rounded-full px-3.5 py-2 md:max-lg:px-2 transition-all duration-200 hover:bg-[#133A2A] hover:text-[#FAF6EF]"
                   >
                     {n.label}
                   </Link>
